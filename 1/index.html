@@ -14,23 +14,30 @@
   <header class="navbar">
     <div class="nav-container">
       <div class="logo">My<span>Profile</span></div>
-      <nav class="nav-links">
-        <button class="nav-btn active" data-target="profile-page">ประวัติส่วนตัว</button>
-        <button class="nav-btn" data-target="contact-page">ติดต่อเรา</button>
-      </nav>
+      <div class="nav-actions">
+        <nav class="nav-links">
+          <a href="#profile-page" class="nav-btn active">ประวัติส่วนตัว</a>
+          <a href="#skills-section" class="nav-btn">ทักษะ</a>
+          <a href="#contact-section" class="nav-btn">ติดต่อฉัน</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" aria-label="สลับโหมดสี" title="สลับโหมด ขาว/ดำ">
+          🌙 <span class="theme-label">โหมดมืด</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section id="profile-page" class="page active">
+    <section id="profile-page" class="section-block">
       <div class="hero-card">
-        <div class="avatar">ช</div>
+        <div class="avatar">CM</div>
         <div class="hero-info">
           <span class="badge">นักศึกษาปริญญาตรี • RMUTT</span>
-          <h1>นาย ชินาธิป มอญถนอม</h1>
+          <h1>Chinathip Montanom</h1>
           <p class="subtitle">
-            ชื่นชอบด้านระบบปฏิบัติการ Windows, Cybersecurity, งานประกอบและดูแลฮาร์ดแวร์คอมพิวเตอร์ </p>
-          <button class="btn-primary" onclick="switchPage('contact-page')">ไปที่หน้าติดต่อ</button>
+            ชื่นชอบด้านระบบปฏิบัติการ Windows, Cybersecurity, งานประกอบและดูแลฮาร์ดแวร์คอมพิวเตอร์ 
+          </p>
+          <a href="#contact-section" class="btn-primary">ติดต่อฉัน</a>
         </div>
       </div>
 
@@ -41,7 +48,7 @@
             <li><strong>สถาบัน:</strong> มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)</li>
             <li><strong>โปรเจกต์:</strong> ระบบตรวจจับและยับยั้งมัลแวร์จากพฤติกรรมร่วมกับไฟล์เหยื่อล่อบน Windows</li>
             <li><strong>โปรเจกต์เสริม:</strong> Custom OS (Custom Lightweight Windows ISO & Toolbox)</li>
-            <li><strong>ทักษะที่เกี่ยวข้อง:</strong> Computer Networking (Cisco Packet Tracer), SQL, Python, HTML/CSS/JS, VMware</li>
+            <li><strong>ประสบการณ์:</strong> Cisco Packet Tracer, SQL, Python, VMware, การพัฒนาเว็บเบื้องต้น</li>
           </ul>
         </div>
 
@@ -57,40 +64,152 @@
       </div>
     </section>
 
-    <section id="contact-page" class="page">
-      <div class="card contact-card">
-        <div class="contact-header">
-          <h2>ติดต่อเรา</h2>
-          <p>กรอกข้อมูลให้ครบถ้วนทุกช่อง และตรวจสอบอีเมลให้มีเครื่องหมาย <code>@</code></p>
+    <section id="skills-section" class="section-block">
+      <div class="card">
+        <h2>🛠️ ทักษะและความสามารถ (Skills)</h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>HTML / CSS / JavaScript</span>
+              <span>85%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Python</span>
+              <span>80%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Windows & Cybersecurity (Sysmon / VMware)</span>
+              <span>88%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Computer Networking (Cisco IOS / OSPF)</span>
+              <span>78%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 78%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>SQL & Database</span>
+              <span>75%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>PC Hardware & Maintenance</span>
+              <span>90%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <form id="contactForm" novalidate>
-          <div class="form-group">
-            <label for="fullName">ชื่อ - นามสกุล <span class="req">*</span></label>
-            <input type="text" id="fullName" placeholder="เช่น สมชาย ใจดี">
-            <small class="error-msg" id="nameError"></small>
+    <section id="contact-section" class="section-block">
+      <div class="contact-layout">
+        <aside class="card contact-info-card">
+          <h2>ช่องทางการติดต่ออื่นๆ</h2>
+          <p class="info-subtitle">สามารถสอบถามเพิ่มเติมตามช่องทางด้านล่าง</p>
+
+          <div class="contact-channels">
+            <a href="mailto:example@email.com" class="channel-item">
+              <span class="channel-icon">📧</span>
+              <div>
+                <strong>อีเมล</strong>
+                <small>diedliest@email.com</small>
+              </div>
+            </a>
+
+            <a href="tel:0812345678" class="channel-item">
+              <span class="channel-icon">📞</span>
+              <div>
+                <strong>โทรศัพท์</strong>
+                <small>0626691109</small>
+              </div>
+            </a>
+
+            <a href="https://github.com/" target="_blank" rel="noopener" class="channel-item">
+              <span class="channel-icon">💻</span>
+              <div>
+                <strong>GitHub</strong>
+                <small>github.com/koreak666</small>
+              </div>
+            </a>
+
+            <a href="https://discord.com/" target="_blank" rel="noopener" class="channel-item">
+              <span class="channel-icon">📘</span>
+              <div>
+                <strong>Discord</strong>
+                <small>@txmtxmtxm</small>
+              </div>
+            </a>
+
+            <a href="https://instagram.com/" target="_blank" rel="noopener" class="channel-item">
+              <span class="channel-icon">📸</span>
+              <div>
+                <strong>Instagram</strong>
+                <small>@sheluvstommie</small>
+              </div>
+            </a>
+
+            <a href="https://line.me/" target="_blank" rel="noopener" class="channel-item">
+              <span class="channel-icon">💬</span>
+              <div>
+                <strong>LINE ID</strong>
+                <small>@diedliest</small>
+              </div>
+            </a>
+          </div>
+        </aside>
+
+        <div class="card contact-form-card">
+          <div class="contact-header">
+            <h2>ติดต่อฉัน</h2>
+            <p>กรอกข้อมูลให้ครบถ้วนทุกช่อง และตรวจสอบอีเมลให้มีเครื่องหมาย <code>@</code></p>
           </div>
 
-          <div class="form-group">
-            <label for="email">อีเมล <span class="req">*</span></label>
-            <input type="email" id="email" placeholder="example@email.com">
-            <small class="error-msg" id="emailError"></small>
-          </div>
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="fullName">ชื่อ - นามสกุล <span class="req">*</span></label>
+              <input type="text" id="fullName" placeholder="เช่น นาย ชินาธิป มอญถนอม">
+              <small class="error-msg" id="nameError"></small>
+            </div>
 
-          <div class="form-group">
-            <label for="subject">หัวข้อ <span class="req">*</span></label>
-            <input type="text" id="subject" placeholder="ระบุหัวข้อที่ต้องการติดต่อ">
-            <small class="error-msg" id="subjectError"></small>
-          </div>
+            <div class="form-group">
+              <label for="email">อีเมล <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="example@email.com">
+              <small class="error-msg" id="emailError"></small>
+            </div>
 
-          <div class="form-group">
-            <label for="message">ข้อความ <span class="req">*</span></label>
-            <textarea id="message" rows="4" placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
-            <small class="error-msg" id="messageError"></small>
-          </div>
+            <div class="form-group">
+              <label for="subject">หัวข้อ <span class="req">*</span></label>
+              <input type="text" id="subject" placeholder="ระบุหัวข้อที่ต้องการติดต่อ">
+              <small class="error-msg" id="subjectError"></small>
+            </div>
 
-          <button type="submit" class="btn-primary btn-block">ส่งข้อมูล</button>
-        </form>
+            <div class="form-group">
+              <label for="message">ข้อความ <span class="req">*</span></label>
+              <textarea id="message" rows="4" placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+              <small class="error-msg" id="messageError"></small>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">ส่งข้อมูล</button>
+          </form>
+        </div>
       </div>
     </section>
   </main>

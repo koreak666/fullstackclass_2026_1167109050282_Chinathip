@@ -1,17 +1,28 @@
-const navButtons = document.querySelectorAll('.nav-btn');
-const pages = document.querySelectorAll('.page');
+const themeToggle = document.getElementById('themeToggle');
 
-function switchPage(targetId) {
-  pages.forEach(page => {
-    page.classList.toggle('active', page.id === targetId);
-  });
-  navButtons.forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.target === targetId);
-  });
+function applyTheme(isDark) {
+  document.body.classList.toggle('dark-mode', isDark);
+  themeToggle.innerHTML = isDark
+    ? '☀️ <span class="theme-label">โหมดสว่าง</span>'
+    : '🌙 <span class="theme-label">โหมดมืด</span>';
 }
 
+const savedTheme = localStorage.getItem('theme');
+applyTheme(savedTheme === 'dark');
+
+themeToggle.addEventListener('click', () => {
+  const isDark = !document.body.classList.contains('dark-mode');
+  applyTheme(isDark);
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+const navButtons = document.querySelectorAll('.nav-btn');
+
 navButtons.forEach(btn => {
-  btn.addEventListener('click', () => switchPage(btn.dataset.target));
+  btn.addEventListener('click', () => {
+    navButtons.forEach(item => item.classList.remove('active'));
+    btn.classList.add('active');
+  });
 });
 
 const contactForm = document.getElementById('contactForm');
