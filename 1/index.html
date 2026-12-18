@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติส่วนตัว | Personal Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">My<span>Profile</span></div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-target="profile-page">ประวัติส่วนตัว</button>
+        <button class="nav-btn" data-target="contact-page">ติดต่อเรา</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="profile-page" class="page active">
+      <div class="hero-card">
+        <div class="avatar">ช</div>
+        <div class="hero-info">
+          <span class="badge">นักศึกษาปริญญาตรี • RMUTT</span>
+          <h1>นาย ชินาธิป มอญถนอม</h1>
+          <p class="subtitle">
+            ชื่นชอบด้านระบบปฏิบัติการ Windows, Cybersecurity, งานประกอบและดูแลฮาร์ดแวร์คอมพิวเตอร์ </p>
+          <button class="btn-primary" onclick="switchPage('contact-page')">ไปที่หน้าติดต่อ</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>🎓 การศึกษาและโครงงาน</h2>
+          <ul class="info-list">
+            <li><strong>สถาบัน:</strong> มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)</li>
+            <li><strong>โปรเจกต์:</strong> ระบบตรวจจับและยับยั้งมัลแวร์จากพฤติกรรมร่วมกับไฟล์เหยื่อล่อบน Windows</li>
+            <li><strong>โปรเจกต์เสริม:</strong> Custom OS (Custom Lightweight Windows ISO & Toolbox)</li>
+            <li><strong>ทักษะที่เกี่ยวข้อง:</strong> Computer Networking (Cisco Packet Tracer), SQL, Python, HTML/CSS/JS, VMware</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>✨ ความสนใจและงานอดิเรก</h2>
+          <div class="tags">
+            <span class="tag">🏀 เล่นบาสเก็ตบอล</span>
+            <span class="tag">🎵 ฟังเพลง</span>
+            <span class="tag">🎮 เล่นเกม</span>
+            <span class="tag">🛠️ ประกอบคอมพิวเตอร์</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-page" class="page">
+      <div class="card contact-card">
+        <div class="contact-header">
+          <h2>ติดต่อเรา</h2>
+          <p>กรอกข้อมูลให้ครบถ้วนทุกช่อง และตรวจสอบอีเมลให้มีเครื่องหมาย <code>@</code></p>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">ชื่อ - นามสกุล <span class="req">*</span></label>
+            <input type="text" id="fullName" placeholder="เช่น สมชาย ใจดี">
+            <small class="error-msg" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">อีเมล <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="example@email.com">
+            <small class="error-msg" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">หัวข้อ <span class="req">*</span></label>
+            <input type="text" id="subject" placeholder="ระบุหัวข้อที่ต้องการติดต่อ">
+            <small class="error-msg" id="subjectError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="message">ข้อความ <span class="req">*</span></label>
+            <textarea id="message" rows="4" placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn-primary btn-block">ส่งข้อมูล</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Personal Profile Website | Fullstack Class @2026</p>
+  </footer>
+
+  <div id="popupModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box">
+      <div id="modalIcon" class="modal-icon">✓</div>
+      <h3 id="modalTitle">ส่งสำเร็จ</h3>
+      <p id="modalText">ขอบคุณที่ติดต่อเรา เราได้รับข้อมูลของคุณเรียบร้อยแล้ว</p>
+      <button id="closeModalBtn" class="btn-primary">ตกลง</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
